@@ -1,8 +1,8 @@
 from typing import Optional
 
-from src.core.gemini_provider import GeminiProvider
-from src.core.llm_provider import LLMProvider
-from src.core.openai_provider import OpenAIProvider
+from backend.core.gemini_provider import GeminiProvider
+from backend.core.llm_provider import LLMProvider
+from backend.core.openai_provider import OpenAIProvider
 
 
 class LLMFactory:
