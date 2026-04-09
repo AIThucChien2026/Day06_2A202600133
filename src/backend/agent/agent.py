@@ -29,8 +29,9 @@ class AgentState(TypedDict):
 
 
 # 3. Khởi tạo LLM Provider (Mặc định dùng Gemini)
-provider_name = os.getenv("LLM_PROVIDER", "gemini")
-llm = LLMFactory.get_provider(provider_name)
+provider_name = os.getenv("DEFAULT_PROVIDER", "gemini")
+model_name = os.getenv("DEFAULT_MODEL")
+llm = LLMFactory.get_provider(provider_name, model_name=model_name)
 
 
 # 4. Các Node xử lý theo Transition Flow
