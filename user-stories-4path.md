@@ -16,6 +16,7 @@
 ## Mở rộng (Bonus)
 
 ### Transition flow giữa các path
+![transition-flow.png](transition-flow.png)
 
 Mô tả cách học sinh chuyển đổi giữa các trạng thái khi AI "học" từ tương tác:
 
