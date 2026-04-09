@@ -23,7 +23,7 @@ Học sinh sau giờ học thường gặp rào cản khi đối mặt với cá
 | | Value | Trust | Feasibility |
 |---|-------|-------|-------------|
 | **Câu hỏi guide** | User nào? Pain gì? AI giải quyết gì mà cách hiện tại không giải được? | Khi AI sai thì user bị ảnh hưởng thế nào? User biết AI sai bằng cách nào? User sửa bằng cách nào? | Cost bao nhiêu/request? Latency bao lâu? Risk chính là gì? |
-| **Trả lời** | **User:** Học sinh Vinschool. <br> **Pain:** Thiếu hỗ trợ cá nhân hóa 24/7 khi làm bài tập về nhà; các lời giải có sẵn thường chỉ đưa đáp án mà không giải thích tư duy. <br> **AI giải quyết:** Đóng vai trò người dẫn dắt (Socratic method), gợi ý từng bước để học sinh tự tìm ra lời giải dựa trên đúng chương trình học của trường. | **Ảnh hưởng:** Học sinh hiểu sai bản chất kiến thức, dẫn đến kết quả thi cử kém. <br> **Nhận biết:** AI trích dẫn nguồn từ giáo trình; học sinh phát hiện các bước giải logic bị mâu thuẫn hoặc kết quả cuối không khớp. <br> **Cách sửa:** User phản hồi trực tiếp: "Bước này chưa hiểu" hoặc "Hình như bạn nhầm công thức X" để AI rà soát và hiệu chỉnh lại. | **Cost:** Khoảng 200 - 1.000 VNĐ/request (tối ưu qua model nhỏ hoặc RAG). <br> **Latency:** < 2 giây (sử dụng streaming response). <br> **Risk:** AI ảo giác (hallucination) về mặt toán học hoặc bị học sinh "jailbreak" để lừa lấy đáp án thay vì hướng dẫn. |
+| **Trả lời** | **User:** Học sinh Vinschool. <br> **Pain:** Thiếu hỗ trợ cá nhân hóa 24/7 khi làm bài tập về nhà; các lời giải có sẵn thường chỉ đưa đáp án mà không giải thích tư duy. <br> **AI giải quyết:** **Học sinh sẽ chọn Môn học và Khối lớp trước khi bắt đầu phiên chat.** AI sẽ nạp tài liệu giáo trình chuẩn của môn/lớp đó làm căn cứ. Sau đó, đóng vai trò người dẫn dắt (Socratic method), gợi ý từng bước để học sinh tự tìm ra lời giải dựa trên đúng chương trình học đã chọn. | **Ảnh hưởng:** Học sinh hiểu sai bản chất kiến thức, dẫn đến kết quả thi cử kém. <br> **Nhận biết:** AI trích dẫn nguồn từ giáo trình; học sinh phát hiện các bước giải logic bị mâu thuẫn hoặc kết quả cuối không khớp. <br> **Cách sửa:** User phản hồi trực tiếp: "Bước này chưa hiểu" hoặc "Hình như bạn nhầm công thức X" để AI rà soát và hiệu chỉnh lại theo đúng tài liệu môn/lớp đã chọn. | **Cost:** Khoảng 200 - 1.000 VNĐ/request (tối ưu qua model nhỏ hoặc RAG). <br> **Latency:** < 2 giây (sử dụng streaming response). <br> **Risk:** AI ảo giác (hallucination) về mặt toán học, sử dụng kiến thức ngoài chương trình lớp đã chọn, hoặc bị học sinh "jailbreak" để lừa lấy đáp án. |
 
 ---
 
@@ -36,20 +36,20 @@ Học sinh sau giờ học thường gặp rào cản khi đối mặt với cá
 
 | # | Câu hỏi | Trả lời |
 |---|---------|---------|
-| 1 | User correction đi vào đâu? | Lưu vào Database dưới dạng cặp (Context - Error - Correction) để fine-tune logic sư phạm cho model. |
+| 1 | User correction đi vào đâu? | Lưu vào Database dưới dạng cặp (Subject/Grade - Context - Error - Correction) để fine-tune logic sư phạm cho model. |
 | 2 | Product thu signal gì để biết tốt lên hay tệ đi? | **Tốt lên:** Học sinh tự đưa ra đáp án đúng sau gợi ý. <br> **Tệ đi:** Học sinh yêu cầu đáp án trực tiếp nhiều lần hoặc bỏ ngang hội thoại khi chưa xong bài. |
-| 3 | Data thuộc loại nào? | ☑ **Domain-specific** (Giáo trình Vinschool) · ☑ **Human-judgment** (Đánh giá từ giáo viên/người có chuyên môn). |
+| 3 | Data thuộc loại nào? | ☑ **Domain-specific** (Giáo trình Vinschool theo từng môn/lớp) · ☑ **Human-judgment** (Đánh giá từ giáo viên/người có chuyên môn). |
 
 **Có marginal value không?**
-Có. Dữ liệu về hành vi học tập, các lỗi sai logic phổ biến và cách diễn đạt của học sinh theo chương trình Vinschool là tài sản độc nhất. Các General LLMs không có ngữ cảnh này, giúp hệ thống có lợi thế về độ sâu sư phạm và sự phù hợp với thực tế giảng dạy tại Việt Nam.
+Có. Dữ liệu về hành vi học tập, các lỗi sai logic phổ biến và cách diễn đạt của học sinh theo chương trình Vinschool là tài sản độc nhất. Các General LLMs không có ngữ cảnh phân loại theo lớp/môn chi tiết này, giúp hệ thống có lợi thế về độ sâu sư phạm và sự phù hợp với thực tế giảng dạy tại Việt Nam.
 
 ---
 
 ## 3. Hướng đi chính
 
-- **Prototype:** Xây chatbot web đơn giản cho 2 môn ưu tiên (Toán, Vật lý) với luồng hỏi đáp kiểu Socratic, giới hạn tối đa 5 gợi ý/bài để tránh đưa đáp án trực tiếp.
+- **Prototype:** Xây chatbot web đơn giản cho 2 môn ưu tiên (Toán, Vật lý). **Bước 1: Học sinh chọn Môn và Lớp. Bước 2: AI nạp tài liệu tương ứng làm System Context. Bước 3: Bắt đầu luồng hỏi đáp Socratic,** giới hạn tối đa 5 gợi ý/bài để tránh đưa đáp án trực tiếp.
 - **Eval:** Đặt mục tiêu *Top-1 helpfulness* ≥ 80% (qua feedback học sinh) và *teacher acceptance* ≥ 85% trên bộ câu hỏi chuẩn do giáo viên cung cấp. 
-- **Main failure mode:** Học sinh cố tình yêu cầu đáp án hoàn chỉnh hoặc prompt mơ hồ thiếu ngữ cảnh bài học, khiến AI trả lời quá chung hoặc lệch cấp độ.
+- **Main failure mode:** Học sinh cố tình yêu cầu đáp án hoàn chỉnh, hoặc AI lấy nhầm kiến thức của lớp khác để giải (dù đã chọn lớp).
 
 ## 4. Phân công
 
