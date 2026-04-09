@@ -1,11 +1,15 @@
 from typing import Optional
-from src.core.llm_provider import LLMProvider
+
 from src.core.gemini_provider import GeminiProvider
+from src.core.llm_provider import LLMProvider
 from src.core.openai_provider import OpenAIProvider
+
 
 class LLMFactory:
     @staticmethod
-    def get_provider(provider_name: str, model_name: Optional[str] = None, api_key: Optional[str] = None) -> LLMProvider:
+    def get_provider(
+        provider_name: str, model_name: Optional[str] = None, api_key: Optional[str] = None
+    ) -> LLMProvider:
         if provider_name.lower() == "gemini":
             return GeminiProvider(model_name or "gemini-1.5-flash", api_key)
         elif provider_name.lower() == "openai":
