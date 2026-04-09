@@ -6,21 +6,23 @@
 
 ## 1. Role cụ thể trong nhóm
 
-**UX Designer + Frontend Developer + Demo Lead.** Phụ trách thiết kế trải nghiệm người dùng, xây dựng giao diện chatbot prototype, và dẫn dắt phần trình bày demo trước các nhóm khác.
+**UX Designer + Prototype Developer + Demo Lead.** Phụ trách thiết kế trải nghiệm người dùng, xây dựng giao diện prototype chatbot bằng HTML/CSS/JS, và dẫn dắt phần trình bày demo trước các nhóm khác.
 
 ---
 
 ## 2. Phần phụ trách cụ thể
 
-- **SPEC Phần 1 — AI Product Canvas:** Viết toàn bộ bảng Canvas 3 cột (Value / Trust / Feasibility), xác định rõ AI đóng vai trò Augmentation (gợi ý, không làm thay), thiết kế Learning Signal (user correction → database → fine-tune prompt).
+- **SPEC Phần 1 — AI Product Canvas:** Viết bảng Canvas 3 cột (Value / Trust / Feasibility), xác định rõ AI đóng vai trò Augmentation (gợi ý, không làm thay), thiết kế Learning Signal (user correction → database → fine-tune prompt).
 - **SPEC Phần 6 — Mini AI spec (1 trang):** Tóm tắt chiến lược kỹ thuật: Gemini 2.5 Flash, core logic Socratic 5 gợi ý, constraints giọng văn Vinschool, eval target (Helpfulness ≥ 80%, Teacher Acceptance ≥ 85%), risk mitigation (jailbreak, data flywheel).
-- **Frontend/UI — AiTutorPanel (React/TypeScript):** Xây dựng component chính `AiTutorPanel.tsx` (~636 dòng code) với đầy đủ các tính năng:
-  - Màn hình chọn Khối lớp (Lớp 1-12, phân nhóm Tiểu học/THCS/THPT)
-  - Màn hình chọn Môn học (12 môn với icon và color riêng)
-  - Giao diện chat với ChatSession management, History sidebar, suggested questions
-  - Responsive design, gradient headers, typing animation
-- **Mock Prototype (HTML/CSS/JS):** Xây dựng prototype ban đầu (`prototype/index.html`, `style.css`, `app.js`, `scenarios.js`) với 4 kịch bản demo cố định (Happy Path, Guardrails, Low Confidence, Failure Recovery).
-- **Demo script 5 phút:** Viết kịch bản trình bày, phân vai, và dẫn dắt phần demo live tại zone.
+- **Prototype UI (HTML/CSS/JS):** Xây dựng toàn bộ giao diện prototype (`prototype/index.html`, `style.css`, `app.js`, `scenarios.js`) bao gồm:
+  - Layout LMS-style với icon sidebar, header bar có logo Vinschool, status badge
+  - Giao diện chat với avatar, bubble messages, typing indicator animation (3 dots bounce)
+  - Hint counter bar hiển thị số gợi ý đã dùng (5 dots, dùng đến đâu đổi màu đến đó)
+  - 4 Scenario cards để chọn kịch bản demo (Happy Path, Guardrails, Low Confidence, Failure Recovery)
+  - Quick action buttons cho mỗi bước trong kịch bản, giúp demo tương tác mượt
+  - Responsive design, gradient styling, glassmorphism effects (`style.css` — 12,206 bytes)
+  - Hệ thống kịch bản đầy đủ (`scenarios.js` — 16,834 bytes) với nội dung hội thoại mẫu cho 4 paths
+- **Demo script 5 phút:** Viết kịch bản trình bày, phân vai, và dẫn dắt phần demo.
 
 ---
 
@@ -39,10 +41,10 @@ Mỗi failure đều có mitigation cụ thể, không chung chung. Đặc biệ
 
 ## 4. Đóng góp cụ thể khác
 
-- **Ghép nối Frontend ↔ Backend:** Hỗ trợ Hậu kết nối React Frontend với FastAPI backend của Tú, cấu hình CORS và endpoint `/api/chat` để gọi Gemini API thật.
-- **Debug UI responsiveness:** Phát hiện và sửa lỗi History sidebar bị tràn trên màn hình nhỏ, thêm `scrollbarWidth: "thin"` và overflow handling.
-- **Review Prompt:** Góp ý cho Tú về `analysis_prompt.py` — đề xuất thêm label `low_confidence` cho trường hợp đề bài thiếu thông số, giúp AI không cố giải bài thiếu dữ kiện.
-- **Chuẩn bị data test:** Tạo 3 bài tập mẫu (Toán 10 — Parabol, Vật lý 10 — Newton 2, Toán 10 — Hệ phương trình) để Hậu dùng trong Red Teaming.
+- **Xây dựng Prototype UI hoàn chỉnh:** Thiết kế và code toàn bộ giao diện prototype từ đầu — bao gồm layout LMS-style, hệ thống chat với typing animation, hint counter 5 bước, 4 scenario cards tương tác, và quick action buttons. Đảm bảo prototype phản ánh đúng flow Socratic 5 gợi ý để demo trước các nhóm khác.
+- **Ghép nối Frontend ↔ Backend:** Hỗ trợ Hậu kết nối Frontend với FastAPI backend.
+- **Debug UI responsiveness:** Phát hiện và sửa lỗi layout prototype bị vỡ trên màn hình nhỏ, xử lý overflow cho chat area và scenario cards.
+- **Chuẩn bị data test:** Tạo 3 bài tập mẫu (Toán 10 — Parabol, Vật lý 10 — Newton 2, Toán 10 — Hệ phương trình) hỗ trợ prototype.
 
 ---
 
@@ -58,11 +60,8 @@ Cụ thể: Vì chọn Augmentation, chúng tôi phải thiết kế constraint 
 
 **Xây UI đơn giản hơn ở giai đoạn đầu, dành thời gian cho tích hợp API sớm hơn.**
 
-Cụ thể: Tôi dành gần 3 tiếng sáng Day 6 để build Mock Prototype với 4 scenarios hardcoded (`scenarios.js` — 16,834 bytes) và styling chi tiết (`style.css` — 12,206 bytes). Kết quả là mock rất đẹp nhưng mất thời gian ghép với API thật. Nếu làm lại, tôi sẽ:
+Cụ thể: Tôi dành gần 3 tiếng sáng Day 6 để build Prototype với 4 scenarios hardcoded (`scenarios.js` — 16,834 bytes) và styling chi tiết (`style.css` — 12,206 bytes). Kết quả là prototype rất đẹp và demo mượt, nhưng mất thời gian ghép với API thật. Nếu làm lại, tôi sẽ:
 1. Dùng 1 tiếng build UI tối giản (chỉ cần input box + chat bubble)
-2. Ghép API của Tú ngay từ 10:00 sáng
-3. Dùng thời gian còn lại polish UI sau khi flow API đã chạy ổn
-
 Như vậy nhóm sẽ có Working Prototype sớm hơn ít nhất 1.5 tiếng, có thêm thời gian để test edge cases và cải thiện prompt.
 
 ---
@@ -70,11 +69,11 @@ Như vậy nhóm sẽ có Working Prototype sớm hơn ít nhất 1.5 tiếng, c
 ## 7. AI giúp gì? AI sai/mislead ở đâu?
 
 ### AI giúp:
-- **Antigravity (Gemini) giúp scaffold code React nhanh chóng:** Component `AiTutorPanel.tsx` được generate khung ban đầu bằng AI, sau đó tôi customize lại logic chọn Lớp → Môn → Chat, thêm ChatSession management và History sidebar. Tiết kiệm khoảng 1-2 tiếng so với viết từ đầu.
+- **Antigravity (Gemini) giúp scaffold code prototype nhanh chóng:** Khung HTML/CSS/JS của prototype được generate ban đầu bằng AI, sau đó tôi customize lại layout LMS-style, thêm scenario cards, hint counter, typing animation. Tiết kiệm khoảng 1-2 tiếng so với viết từ đầu.
 - **Brainstorm Canvas:** Dùng AI để liệt kê các câu hỏi cần trả lời trong cột Trust và Feasibility. AI gợi ý được "cost per request" và "latency target" mà ban đầu nhóm chưa nghĩ tới.
 - **Viết Mock Scenarios:** AI giúp generate nội dung hội thoại mẫu cho 4 paths (Happy, Guardrails, Low Confidence, Failure) trong `scenarios.js`, giúp demo nhìn tự nhiên và sát thực tế.
 
 ### AI sai/mislead:
-- **Scope creep nghiêm trọng:** AI liên tục gợi ý thêm tính năng (RAG toàn bộ SGK, dashboard cho giáo viên, analytics real-time, upload ảnh bài tập) khiến tôi suýt mở rộng scope vượt khả năng hackathon 1 ngày. Phải tự nhắc mình "freeze feature, focus demo" để không bị cuốn theo.
-- **CSS over-engineering:** AI generate styling quá phức tạp cho Mock Prototype (gradient layers, glassmorphism, animation keyframes) — trông đẹp nhưng tốn thời gian debug responsive trên các kích thước màn hình khác nhau. Đơn giản hơn sẽ tiết kiệm thời gian hơn trong bối cảnh hackathon.
+- **Scope creep nghiêm trọng:** AI liên tục gợi ý thêm tính năng (RAG toàn bộ SGK, dashboard cho giáo viên, analytics real-time, upload ảnh bài tập) khiến tôi muốn đề xuất mở rộng scope vượt khả năng hackathon 1 ngày. Phải tự nhắc mình "freeze feature, focus demo" để không bị cuốn theo.
+- **CSS over-engineering:** AI generate styling quá phức tạp cho prototype (gradient layers, glassmorphism, animation keyframes) — trông đẹp nhưng tốn thời gian debug responsive trên các kích thước màn hình khác nhau. Đơn giản hơn sẽ tiết kiệm thời gian hơn trong bối cảnh hackathon.
 - **Mock response logic không phản ánh Socratic:** Ban đầu AI generate hàm `getMockResponse()` trả về câu trả lời dạng "giải thích kiến thức" thay vì "đặt câu hỏi gợi mở". Tôi phải sửa lại để response đúng tinh thần Socratic (hỏi ngược lại học sinh thay vì giảng bài). Bài học: **AI không hiểu sâu logic pedagogy**, cần người review kỹ để đảm bảo output đúng với phương pháp giáo dục.
