@@ -1,0 +1,6 @@
+langchain-core
+langgraph
+google-generativeai
+openai
+loguru
+python-dotenv
