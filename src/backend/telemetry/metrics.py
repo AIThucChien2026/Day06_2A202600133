@@ -43,7 +43,7 @@ class PerformanceTracker:
 
         rate = rates.get(model.lower(), rates["default"])
 
-        cost = (prompt_tokens / 1, 000, 000) * rate["input"] + (completion_tokens / 1, 000, 000) * rate["output"]
+        cost = (prompt_tokens / 1000000) * rate["input"] + (completion_tokens / 1000000) * rate["output"]
         return round(cost, 6)
 
     def get_session_summary(self) -> Dict[str, Any]:
