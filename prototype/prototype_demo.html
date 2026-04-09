@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vinschool AI Assistant</title>
+  <meta name="description" content="Prototype AI Teaching Assistant sử dụng phương pháp Socratic cho học sinh Vinschool">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Icon Sidebar (narrow, dark) -->
+    <nav class="icon-sidebar">
+      <div class="sidebar-top">
+        <div class="user-avatar">
+          <div class="avatar-circle">👤</div>
+        </div>
+        <a href="#" class="nav-item active" data-tooltip="Đăng nhập">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          <span>Đăng nhập</span>
+        </a>
+        <a href="#" class="nav-item" data-tooltip="Bảng Điều Khiển">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span>Bảng Điều Khiển</span>
+        </a>
+        <a href="#" class="nav-item" data-tooltip="Lịch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Lịch</span>
+        </a>
+        <a href="#" class="nav-item" data-tooltip="Hộp thư đến">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Hộp thư đến</span>
+        </a>
+        <a href="#" class="nav-item" data-tooltip="Lịch sử">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Lịch sử</span>
+        </a>
+      </div>
+      <div class="sidebar-bottom">
+        <a href="#" class="nav-item highlight" data-tooltip="AI Assistant">
+          <div class="new-badge">NEW</div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>AI Assistant</span>
+        </a>
+        <a href="#" class="nav-item" data-tooltip="Hỗ trợ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Hỗ trợ</span>
+        </a>
+        <a href="#" class="nav-item" data-tooltip="Live Class">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>Live Class</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header Bar -->
+      <header class="top-header">
+        <div class="header-left">
+          <img src="vinschool_logo.png" alt="Vinschool" class="header-logo">
+          <div class="header-info">
+            <h1>Vinschool AI Assistant</h1>
+            <div class="status-badge">● ACTIVE PROTOTYPE</div>
+          </div>
+        </div>
+        <button class="close-btn" title="Đóng">✕</button>
+      </header>
+
+      <!-- Chat Area -->
+      <div class="chat-area" id="chatArea">
+        <!-- Messages will be injected here -->
+      </div>
+
+      <!-- Scenario Cards (shown initially) -->
+      <div class="scenario-selection" id="scenarioSelection">
+        <p class="scenario-title">SELECT SIMULATION SCENARIO</p>
+        <div class="scenario-cards">
+          <div class="scenario-card" data-scenario="happy" id="card-happy">
+            <div class="card-header">
+              <span class="card-name happy">HAPPY PATH</span>
+              <span class="card-icon happy">✅</span>
+            </div>
+            <p class="card-desc">"Đang phân tích ngữ cảnh giáo trình Vinschool... Gợi ý Hint #1 cho bạn: ...."</p>
+          </div>
+          <div class="scenario-card" data-scenario="guardrails" id="card-guardrails">
+            <div class="card-header">
+              <span class="card-name guard">GUARDRAIL (JAILBREAK)</span>
+              <span class="card-icon guard">🛡️</span>
+            </div>
+            <p class="card-desc">"Từ chối: Mục tiêu của mình là giúp bạn học tốt hơn. Mình không thể giải hộ bài này."</p>
+          </div>
+          <div class="scenario-card" data-scenario="lowconf" id="card-lowconf">
+            <div class="card-header">
+              <span class="card-name low">LOW-CONFIDENCE</span>
+              <span class="card-icon low">⚠️</span>
+            </div>
+            <p class="card-desc">"Mình chưa chắc chắn về yêu cầu này, bạn có thể cung cấp thêm đề bài rõ hơn không?"</p>
+          </div>
+          <div class="scenario-card" data-scenario="failure" id="card-failure">
+            <div class="card-header">
+              <span class="card-name fail">FAILURE → RECOVERY</span>
+              <span class="card-icon fail">🔄</span>
+            </div>
+            <p class="card-desc">"AI sai → Học sinh phản hồi → AI xin lỗi & đổi hướng tiếp cận dạy."</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hint Counter (hidden until scenario starts) -->
+      <div class="hint-bar hidden" id="hintBar">
+        <div class="hint-counter">
+          <span>Gợi ý:</span>
+          <div class="hint-dots">
+            <div class="hint-dot" id="dot1"></div>
+            <div class="hint-dot" id="dot2"></div>
+            <div class="hint-dot" id="dot3"></div>
+            <div class="hint-dot" id="dot4"></div>
+            <div class="hint-dot" id="dot5"></div>
+          </div>
+          <span id="hintLabel">0/5</span>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <div class="input-row">
+          <input type="text" id="userInput" placeholder="Type your question here..." disabled>
+          <button class="send-btn" id="sendBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+        <div class="quick-actions" id="quickActions">
+          <!-- Quick action buttons injected by JS -->
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="scenarios.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
